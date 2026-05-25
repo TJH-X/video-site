@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VideoSite - 视频分享</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="header">
+        <div class="logo">VideoSite</div>
+        <nav class="nav">
+            <a href="#" class="nav-item active" onclick="switchTab('all')">全部视频</a>
+            <a href="#" class="nav-item" onclick="switchTab('upload')">上传视频</a>
+            <a href="#" class="nav-item" onclick="switchTab('share')">
+                <span class="share-dot" id="shareDot"></span>
+                分享
+            </a>
+        </nav>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main">
+        <!-- 视频播放区 -->
+        <section class="player-section" id="playerSection">
+            <div class="player-container">
+                <video id="mainVideo" class="video-player" controls playsinline>
+                    <source src="" type="video/mp4">
+                </video>
+                <div class="player-placeholder" id="placeholder">
+                    <div class="play-icon">▶</div>
+                    <p>选择一个视频开始播放</p>
+                </div>
+            </div>
+            <div class="video-info" id="videoInfo">
+                <div class="info-row">
+                    <h2 class="video-title" id="videoTitle">选择一个视频</h2>
+                    <button class="btn-delete" id="btnDelete" title="删除此视频" onclick="deleteCurrentVideo()" style="display:none;">删除</button>
+                </div>
+                <p class="video-desc" id="videoDesc">从下方视频列表中点击你想观看的内容</p>
+                <div class="video-meta">
+                    <span id="videoViews"></span>
+                    <span id="videoDate"></span>
+                    <span id="videoSize"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 视频列表区 -->
+        <section class="video-list-section" id="listSection">
+            <div class="section-header">
+                <h3 class="section-title">视频列表</h3>
+                <span class="video-count" id="videoCount"></span>
+            </div>
+            <div class="video-grid" id="videoGrid"></div>
+            <div class="empty-state" id="emptyState" style="display:none;">
+                <p>还没有视频</p>
+                <button class="btn-upload-hint" onclick="switchTab('upload')">上传第一个视频</button>
+            </div>
+        </section>
+
+        <!-- 上传区 -->
+        <section class="upload-section" id="uploadSection" style="display:none;">
+            <h3 class="section-title">上传视频</h3>
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">+</div>
+                <p class="upload-text">点击或拖拽视频到此处</p>
+                <p class="upload-hint">支持 MP4 / WebM / OGG / MOV / AVI / MKV，最大 2GB</p>
+                <input type="file" id="fileInput" accept="video/*" style="display:none;">
+            </div>
+            <div class="upload-form" id="uploadForm" style="display:none;">
+                <div class="upload-preview" id="uploadPreview"></div>
+                <input type="text" class="input-title" id="uploadTitle" placeholder="视频标题">
+                <textarea class="input-desc" id="uploadDesc" placeholder="视频简介（可选）" rows="2"></textarea>
+                <div class="upload-actions">
+                    <button class="btn-cancel" onclick="cancelUpload()">取消</button>
+                    <button class="btn-submit" id="btnSubmit" onclick="doUpload()">上传视频</button>
+                </div>
+                <div class="upload-progress" id="uploadProgress" style="display:none;">
+                    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                    <span class="progress-text" id="progressText">上传中...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分享区 -->
+        <section class="share-section" id="shareSection" style="display:none;">
+            <h3 class="section-title">分享给其他人</h3>
+            <p class="share-desc">
+                让手机或电脑连接同一 WiFi，然后扫描二维码或复制链接发送给朋友即可访问。
+            </p>
+            <div class="share-content">
+                <div class="qr-box">
+                    <img id="qrImage" src="" alt="二维码">
+                    <p>手机扫码访问</p>
+                </div>
+                <div class="url-list" id="urlList"></div>
+            </div>
+            <div class="share-tip">
+                提示：确保防火墙允许 Node.js 通过 3000 端口，否则局域网无法访问。
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

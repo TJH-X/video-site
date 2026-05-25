@@ -1,0 +1,9 @@
+node_modules/
+videos/
+*.mp4
+*.webm
+*.ogg
+*.mov
+*.avi
+*.mkv
+.env
