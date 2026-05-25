@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: video-site
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PUBLIC_URL
+        sync: false
